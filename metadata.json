@@ -1,0 +1,6 @@
+{
+  "name": "Dinesh Portfolio",
+  "description": "An immersive cinematic portfolio for Dinesh, Creative Video Editor & Motion Designer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

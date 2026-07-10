@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-modern: "Space Grotesk", sans-serif;
+
+  --color-ivory: #FDFBF7;
+  --color-champagne: #F5EFEB;
+  --color-gold-light: #DFD3C3;
+  --color-gold-dark: #C7B198;
+  --color-luxury-black: #121212;
+  --color-luxury-gray: #1E1E1E;
+}
+
+@layer utilities {
+  /* Film Grain Effect */
+  .film-grain {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    width: 200%;
+    height: 200%;
+    background: transparent url('data:image/svg+xml,%3Csvg viewBox="0%200%20200%20200"%20xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter%20id="noiseFilter"%3E%3CfeTurbulence%20type="fractalNoise"%20baseFrequency="0.85"%20numOctaves="4"%20stitchTiles="stitch"/%3E%3C/filter%3E%3Crect%20width="100%25"%20height="100%25"%20filter="url(%23noiseFilter)"/%3E%3C/svg%3E') repeat;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+    animation: grain-animation 8s steps(10) infinite;
+  }
+
+  /* Custom Glassmorphism */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-card-light {
+    background: rgba(253, 251, 247, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(199, 177, 152, 0.2);
+  }
+
+  /* Light Leaks and ambient glows */
+  .light-leak-one {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(245, 239, 235, 0.4) 0%, rgba(223, 211, 195, 0.1) 50%, rgba(253, 251, 247, 0) 100%);
+    filter: blur(80px);
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+  }
+
+  .light-leak-two {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(199, 177, 152, 0.25) 0%, rgba(245, 239, 235, 0.08) 60%, rgba(253, 251, 247, 0) 100%);
+    filter: blur(100px);
+    pointer-events: none;
+    mix-blend-mode: color-burn;
+  }
+
+  /* Text reflection effect for premium cinematic elements */
+  .text-reflect {
+    position: relative;
+    -webkit-box-reflect: below -12px linear-gradient(transparent, transparent 60%, rgba(255, 255, 255, 0.1));
+  }
+}
+
+@keyframes grain-animation {
+  0%, 100% { transform:translate(0, 0); }
+  10% { transform:translate(-5%, -10%); }
+  20% { transform:translate(-15%, 5%); }
+  30% { transform:translate(7%, -25%); }
+  40% { transform:translate(-5%, 25%); }
+  50% { transform:translate(-15%, 10%); }
+  60% { transform:translate(15%, 0%); }
+  70% { transform:translate(0%, 15%); }
+  80% { transform:translate(3%, 35%); }
+  90% { transform:translate(-10%, 10%); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(199, 177, 152, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(199, 177, 152, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #121212; /* Dark theme default for cinema, but we'll build a theme containing beautiful dark/light contrast or fully rich cinematic theme */
+  color: #FDFBF7;
+}
+
+body {
+  overflow-x: hidden;
+}
+
