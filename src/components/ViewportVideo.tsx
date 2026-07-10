@@ -8,7 +8,8 @@ interface ViewportVideoProps {
 
 export default function ViewportVideo({ src, className = '', id }: ViewportVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+const [isLoaded, setIsLoaded] = useState(false);
+const [userInteracted, setUserInteracted] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -25,6 +26,7 @@ export default function ViewportVideo({ src, className = '', id }: ViewportVideo
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          if (userInteracted) return;
           if (entry.isIntersecting) {
             // Play video if it is intersecting the viewport
             video.play().catch((err) => {
@@ -52,22 +54,36 @@ export default function ViewportVideo({ src, className = '', id }: ViewportVideo
   }, [src]);
 
   return (
-    <video
-      id={id}
-      ref={videoRef}
-      src={src}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      controls={false}
-      className={`w-full h-full object-cover transition-opacity duration-[800ms] ease-out ${
-        isLoaded ? 'opacity-100' : 'opacity-0'
-      } ${className}`}
-      onLoadedData={() => setIsLoaded(true)}
-      onLoadedMetadata={() => setIsLoaded(true)}
-      onCanPlay={() => setIsLoaded(true)}
-    />
-  );
+  <video
+    id={id}
+    ref={videoRef}
+    src={src}
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+     controls={userInteracted}
+    className={`w-full h-full object-cover transition-opacity duration-[800ms] ease-out ${
+      isLoaded ? 'opacity-100' : 'opacity-0'
+    } ${className}`}
+    onLoadedData={() => setIsLoaded(true)}
+    onLoadedMetadata={() => setIsLoaded(true)}
+    onCanPlay={() => setIsLoaded(true)}
+  onClick={(e) => {
+  e.stopPropagation();
+
+  setUserInteracted(true);
+
+  const video = videoRef.current;
+  if (!video) return;
+
+  video.muted = false;
+
+  video.play().catch((err) => {
+    console.log(err);
+  });
+}}
+/>
+);
 }

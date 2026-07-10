@@ -85,7 +85,7 @@ export default function SelectedWorks({
                 className="group relative flex flex-col bg-luxury-gray/30 rounded-xl overflow-hidden border border-gold-light/5 hover:border-gold-light/20 transition-all duration-500 shadow-xl cursor-pointer"
                 onMouseEnter={() => setHoveredProject(project.id)}
                 onMouseLeave={() => setHoveredProject(null)}
-                onClick={() => onProjectSelect(project)}
+               onClick={() => {}}
               >
                 {/* Visual Media Showcase Frame */}
                 <div 
@@ -117,11 +117,14 @@ export default function SelectedWorks({
                       );
                     } else {
                       return (
-                        <ViewportVideo
-                          src={parsed.url}
-                          className="w-full h-full object-cover"
-                        />
-                      );
+ <video
+  src={parsed.url}
+  controls
+  autoPlay
+  muted
+  className="w-full h-full object-cover"
+/>
+  );
                     }
                   })() : (
                     <img
@@ -143,20 +146,11 @@ export default function SelectedWorks({
                   </div>
 
                   {/* Soft Light Leak overlay on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-luxury-black/90 via-transparent to-champagne/10 opacity-60 z-10 transition-opacity duration-500" />
+                  <div
+  className="absolute inset-0 bg-gradient-to-tr ... z-10 pointer-events-none"
+/>
                   
-                  {/* Floating Action Badge / Upload Video controls */}
-                  <div className="absolute inset-0 z-30 opacity-0 group-hover/media:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center bg-luxury-black/75 backdrop-blur-[3px] p-4 text-center">
-                    <p className="font-mono text-[9px] text-gold-light tracking-[0.2em] uppercase font-bold mb-1">
-                      {projectVideos[project.id] ? "PREVIEW ACTIVE" : "PREVIEW READY"}
-                    </p>
-                    <p className="font-serif italic text-[10px] text-gold-light/60 mb-3 max-w-[220px]">
-                      {projectVideos[project.id] 
-                        ? "Click card to open case study, or update video below." 
-                        : "Upload a file or paste any YouTube/Vimeo link."}
-                    </p>
-                    
-                    <div className="flex items-center gap-1.5 justify-center w-full max-w-[240px]">
+                
                       <label
                         htmlFor={`upload-video-${project.id}`}
                         onClick={(e) => e.stopPropagation()}
@@ -207,22 +201,20 @@ export default function SelectedWorks({
                       className="hidden"
                       onClick={(e) => e.stopPropagation()}
                     />
-                  </div>
 
-                  {/* Floating Action Badge */}
-                  <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <div className="p-2.5 rounded-full bg-gold-light text-luxury-black shadow-lg">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </div>
-                  </div>
 
-                  {/* Animated Film indicator */}
-                  <div className="absolute left-4 top-4 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded bg-luxury-black/75 backdrop-blur-md border border-white/10 text-[9px] font-mono tracking-widest text-gold-light/90">
-                    <Film className="w-3 h-3 text-gold-light animate-spin-slow" />
-                    <span>{project.category.toUpperCase()}</span>
-                  </div>
-                </div>
+                {/* Floating Action Badge */}
+<div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+  <div className="p-2.5 rounded-full bg-gold-light text-luxury-black shadow-lg">
+    <ArrowUpRight className="w-4 h-4" />
+  </div>
+</div>
 
+{/* Animated Film indicator */}
+<div className="absolute left-4 top-4 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded bg-luxury-black/75 backdrop-blur-md border border-white/10 text-[9px] font-mono tracking-widest text-gold-light/90">
+  <Film className="w-3 h-3 text-gold-light animate-spin-slow" />
+  <span>{project.category.toUpperCase()}</span>
+</div>
                 {/* Info Block (Glassmorphic) */}
                 <div className="p-6 space-y-4 flex-1 flex flex-col justify-between glass-card relative z-10">
                   <div className="space-y-2">

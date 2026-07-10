@@ -119,61 +119,9 @@ export default function Showreel({ videoSrc, onVideoSrcChange }: ShowreelProps) 
               Live Preview Mode
             </span>
 
-            <div className="flex flex-col items-end gap-2 max-w-[360px] w-full">
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="showreel-upload"
-                  className="px-3 py-1.5 rounded bg-gold-light hover:bg-white text-luxury-black text-[10px] font-mono tracking-widest transition-all duration-300 cursor-pointer flex items-center gap-1.5 uppercase font-bold shadow-lg"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Upload File</span>
-                </label>
-
-                {videoSrc !== 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' && (
-                  <button
-                    onClick={resetToDefault}
-                    className="px-3 py-1.5 rounded bg-red-950/80 hover:bg-red-800 text-red-200 border border-red-800/30 text-[10px] font-mono tracking-widest transition-all duration-300 cursor-pointer flex items-center gap-1.5 uppercase"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Reset</span>
-                  </button>
-                )}
               </div>
+        </div> 
               
-              <input
-                type="text"
-                placeholder="Or paste YouTube / Vimeo link or local file path..."
-                value={videoSrc && !videoSrc.startsWith('blob:') ? videoSrc : ''}
-                onClick={(e) => e.stopPropagation()}
-                onChange={(e) => {
-                  onVideoSrcChange(e.target.value);
-                }}
-                className="w-full px-3 py-1.5 text-[10px] bg-luxury-black/95 border border-gold-light/25 rounded-md text-gold-light placeholder-gold-light/30 focus:outline-none focus:border-gold-light font-mono transition-all duration-300 text-center pointer-events-auto shadow-xl"
-              />
-            </div>
-
-            <input
-              id="showreel-upload"
-              ref={fileInputRef}
-              type="file"
-              accept="video/*"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) {
-                  handleFileChange(file);
-                }
-              }}
-              className="hidden"
-            />
-          </div>
-
-          <div className="w-full flex justify-between items-end">
-            <div className="text-left">
-              <p className="font-mono text-[10px] text-gold-light tracking-widest uppercase">PRACTICE AREA</p>
-              <p className="font-serif italic text-xs text-gold-light/60">Drag any video file directly onto this screen to test playback</p>
-            </div>
-          </div>
-        </div>
 
         {/* Cinematic Widescreen Letterbox Bars */}
         <div className="absolute top-0 left-0 right-0 h-4 md:h-8 bg-luxury-black/95 border-b border-white/5 pointer-events-none z-10" />
